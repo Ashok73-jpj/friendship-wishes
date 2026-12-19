@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little something for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Caveat:wght@600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e8336d;--ink:#2b2433;--cream:#fff8f0;--lav:#b79ce6}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .7s;overflow:hidden}
+.screen.on{opacity:1;pointer-events:auto}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15}
+h1{font-size:clamp(30px,8vw,46px)} h2{font-size:clamp(26px,7vw,38px)}
+h1 em,h2 em{color:var(--pink);font-family:Caveat,cursive;font-style:normal;font-size:1.15em}
+.script{font-family:Caveat,cursive;color:var(--pink);font-size:24px;margin-bottom:6px}
+p.sub{opacity:.7;margin:10px 0 22px;max-width:320px}
+.btn{border:0;border-radius:999px;padding:14px 30px;font:800 16px Nunito,sans-serif;color:#fff;background:linear-gradient(#f0508a,#d92a66);box-shadow:0 6px 0 #a81d4c,0 12px 24px #e8336d55;cursor:pointer;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a81d4c}
+.float{position:absolute;pointer-events:none;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) rotate(6deg)}}
+.sway{animation:sw 4s ease-in-out infinite;transform-origin:bottom}
+@keyframes sw{50%{transform:rotate(8deg)}}
+
+/* LOCK */
+#lock{background:linear-gradient(180deg,#ffe3ee 0%,#fff0e0 55%,#d9f2c9 100%)}
+#lock .garden{position:absolute;bottom:0;left:0;right:0;height:22vh;background:radial-gradient(120% 100% at 50% 100%,#8fd36b 55%,transparent 56%),radial-gradient(90% 90% at 15% 100%,#a6e07f 50%,transparent 51%),radial-gradient(90% 90% at 85% 100%,#7cc95a 50%,transparent 51%)}
+.card{position:relative;z-index:2;background:#ffffffd9;backdrop-filter:blur(6px);border-radius:28px;padding:22px 22px 18px;box-shadow:0 20px 50px #e8336d30;width:min(340px,92vw)}
+.dots{display:flex;gap:14px;justify-content:center;margin:14px 0 18px}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--pink);transition:.2s}
+.dots i.f{background:var(--pink);transform:scale(1.15)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:54px;border:0;border-radius:16px;font:800 22px Nunito;background:#fff;color:var(--ink);box-shadow:0 3px 0 #f2c6d6;cursor:pointer}
+.pad button:active{transform:translateY(3px);box-shadow:none;background:#ffe3ee}
+.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#msg{min-height:20px;font-size:14px;color:var(--pink);margin-top:10px}
+
+/* ENVELOPE */
+#s1{background:radial-gradient(circle at 50% 30%,#fff 0,#fbeee6 100%)}
+.env{position:relative;width:240px;height:160px;margin:10px 0 26px;background:#f1d9a8;border-radius:10px;box-shadow:0 14px 30px #0002;display:flex;align-items:center;justify-content:center;font-size:56px}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49%,#e7c78c 50%) , linear-gradient(200deg,transparent 49%,#e7c78c 50%);border-radius:10px}
+.env span{position:relative;z-index:1}
+
+/* DARK ROOM */
+#s2{background:radial-gradient(circle at 50% 20%,#2a2570,#12103a);color:#fff;transition:background 1.2s,opacity .7s}
+#s2.lit{background:linear-gradient(#fff2b0,#c9a6ee);color:var(--ink)}
+#s2 .script{color:#ffd966}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.2}}
+.btn.y{background:linear-gradient(#ffe066,#f5c518);color:#5a4300;box-shadow:0 6px 0 #b8900f,0 0 30px #ffe06688}
+
+/* BIRTHDAY */
+#s3{background:repeating-linear-gradient(90deg,#fff7d6 0 40px,#e9e1fa 40px 80px)}
+.bunt{position:absolute;top:0;left:0;right:0;font-size:34px;letter-spacing:6px;white-space:nowrap}
+.chip{display:inline-block;background:#fff;border-radius:99px;padding:6px 16px;font-weight:800;font-size:13px;box-shadow:0 2px 8px #0001;margin-bottom:18px}
+
+/* CAKE */
+#s4{background:linear-gradient(#fff8e6,#ffeaf1)}
+.cake{position:relative;width:220px;height:230px;margin-top:26px;touch-action:none;cursor:ns-resize}
+.half{position:absolute;top:0;width:50%;height:100%;transition:transform .9s;overflow:hidden}
+.half.l{left:0}.half.r{right:0}
+.half .in{position:absolute;top:0;width:220px;height:100%}
+.half.r .in{right:0}
+.cake.cut .l{transform:translateX(-26px) rotate(-3deg)}
+.cake.cut .r{transform:translateX(26px) rotate(3deg)}
+.t{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 22px 22px}
+.t1{top:40px;width:100px;height:56px;background:#f9c3d6;border-top:14px solid #e8336d}
+.t2{top:96px;width:160px;height:56px;background:#fff;border-bottom:12px solid #c9b6f0}
+.t3{top:152px;width:210px;height:62px;background:#f9c3d6;border-top:14px solid #e8336d}
+.can{position:absolute;top:2px;font-size:34px;left:50%;transform:translateX(-50%)}
+.cutline{position:absolute;left:50%;top:0;height:100%;border-left:2px dashed #e8336d88}
+
+/* LETTER */
+#s7{background:linear-gradient(#f3e8ff,#ffe6ef)}
+.paper{background:#fffdf7;width:min(380px,92vw);max-height:68vh;overflow:auto;border-radius:14px;padding:22px;text-align:left;box-shadow:0 14px 40px #0002;line-height:1.6;font-size:15px}
+.paper p{margin-bottom:10px}
+.paper h3{font:700 28px Caveat,cursive;color:var(--pink);margin-bottom:8px}
+.polas{display:flex;gap:14px;margin:14px 0 24px}
+.pola{background:#fff;padding:10px 10px 28px;box-shadow:0 8px 20px #0002;font-size:62px;transform:rotate(-5deg)}
+.pola:nth-child(2){transform:rotate(5deg)}
+#s8{background:linear-gradient(160deg,#ffe0ec,#ffc6dd 50%,#e5d4ff)}
+.confetti{position:fixed;top:-20px;font-size:22px;animation:fall linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#mute{position:fixed;top:12px;right:12px;z-index:20;border:0;background:#fff9;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- ============ EDIT YOUR DETAILS HERE ============ -->
+<script>
+const CONFIG={
+  name:"Rishiii",
+  date:"22 December",
+  pin:"2212",                 // the 4-digit password
+  hint:"Hint: our special date (DDMM)",
+  from:"Someone who adores you",
+  letter:[
+    "Happy birthday, you wonderful human.",
+    "I wanted to make you something that felt a little like you — warm, a bit silly, and full of tiny surprises. So here it is: a small corner of the internet that exists only because of you.",
+    "Thank you for every late-night talk, every ridiculous inside joke, every time you showed up without being asked.",
+    "This year, I hope you get the slow mornings, the loud laughs, the good news you’ve been waiting for, and at least one perfect slice of cake.",
+    "Happy birthday. Today is all yours."
+  ]
+};
+</script>
+
+<button id="mute" title="Music">🔇</button>
+
+<!-- PASSWORD PAGE -->
+<section class="screen on" id="lock">
+  <span class="float" style="top:6%;left:8%;font-size:44px">🌸</span>
+  <span class="float" style="top:10%;right:10%;font-size:40px;animation-delay:-2s">🦋</span>
+  <span class="float" style="top:30%;left:4%;font-size:34px;animation-delay:-1s">🌷</span>
+  <span class="float" style="top:34%;right:5%;font-size:36px;animation-delay:-3s">🐝</span>
+  <span class="float" style="bottom:20%;left:6%;font-size:58px;animation-delay:-1.5s">🐶</span>
+  <span class="float" style="bottom:21%;right:6%;font-size:58px;animation-delay:-2.5s">🐱</span>
+  <span class="float" style="bottom:36%;left:42%;font-size:30px;animation-delay:-4s">🌼</span>
+  <div class="garden"></div>
+  <span class="sway" style="position:absolute;bottom:6%;left:18%;font-size:52px">🌻</span>
+  <span class="sway" style="position:absolute;bottom:4%;left:38%;font-size:46px;animation-delay:-1s">🌹</span>
+  <span class="sway" style="position:absolute;bottom:5%;right:36%;font-size:50px;animation-delay:-2s">🌺</span>
+  <span class="sway" style="position:absolute;bottom:6%;right:16%;font-size:52px;animation-delay:-3s">🌷</span>
+  <span style="position:absolute;bottom:3%;left:3%;font-size:40px">🐰</span>
+  <span style="position:absolute;bottom:3%;right:3%;font-size:40px">🐥</span>
+
+  <div class="card" id="card">
+    <div class="script">a little secret ✦</div>
+    <h2>Enter the <em>magic</em> code</h2>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <div id="msg"></div>
+  </div>
+</section>
+
+<!-- 1 ENVELOPE -->
+<section class="screen" id="s1">
+  <div class="script">a little something ✦</div>
+  <h1>There’s something <em>for you</em></h1>
+  <p class="sub">A tiny birthday surprise, made just for you.</p>
+  <div class="env"><span>💌</span></div>
+  <span class="float" style="left:8%;bottom:16%;font-size:56px">🧸</span>
+  <span class="float" style="right:8%;bottom:20%;font-size:46px;animation-delay:-2s">🐰</span>
+  <button class="btn" data-next>Open your surprise ✨</button>
+</section>
+
+<!-- 2 DARK ROOM -->
+<section class="screen" id="s2">
+  <div class="script">Shhh...</div>
+  <h2>The room is waiting for you.</h2>
+  <p class="sub">Someone left the lights off on purpose.</p>
+  <button class="btn y" id="lights">Turn on the lights 💡</button>
+  <span class="float" style="left:8%;bottom:8%;font-size:60px">🧸</span>
+</section>
+
+<!-- 3 BIRTHDAY -->
+<section class="screen" id="s3">
+  <div class="bunt">🎉🚩🚩🚩🚩🚩🚩🚩🚩🚩</div>
+  <div class="script">Look who’s having a birthday...</div>
+  <h1>Happy Birthday, <em id="n1"></em> ✨</h1>
+  <p class="sub"><span class="chip" id="dt"></span></p>
+  <button class="btn" data-next>There’s more 💗</button>
+  <span class="float" style="left:6%;bottom:6%;font-size:46px">🎈🎈</span>
+  <span class="float" style="left:36%;bottom:4%;font-size:64px;animation-delay:-2s">🧸</span>
+  <span class="float" style="right:8%;bottom:6%;font-size:46px;animation-delay:-1s">💐🎁</span>
+</section>
+
+<!-- 4 CAKE -->
+<section class="screen" id="s4">
+  <div class="script" id="c1">Cake time</div>
+  <h2 id="c2">Make the first cut ✨</h2>
+  <p class="sub" id="c3">Swipe down across the cake, top to bottom.</p>
+  <button class="btn" id="wishbtn" data-next style="display:none">Make a wish 🌙</button>
+  <div class="cake" id="cake">
+    <div class="half l"><div class="in"><div class="can">🕯️</div><div class="t t1"></div><div class="t t2"></div><div class="t t3"></div></div></div>
+    <div class="half r"><div class="in"><div class="can">🕯️</div><div class="t t1"></div><div class="t t2"></div><div class="t t3"></div></div></div>
+    <div class="cutline"></div>
+  </div>
+</section>
+
+<!-- 5 WISH -->
+<section class="screen" id="s5" style="background:linear-gradient(#fff6e0,#ffe3ee)">
+  <div style="font-size:70px">🧸🎂</div>
+  <h2 id="w1" style="margin-top:14px">Close your eyes...</h2>
+  <p class="sub" id="w2">Make a little wish for the year ahead.</p>
+  <button class="btn" id="wishdone">I made my wish ✨</button>
+</section>
+
+<!-- 6 MEMORIES -->
+<section class="screen" id="s6" style="background:linear-gradient(#f0e6ff,#ffe9f1)">
+  <h2>Some moments are<br>worth keeping forever.</h2>
+  <p class="sub">Here’s to all the laughs, chaos, late-night talks and little moments.</p>
+  <div class="polas"><div class="pola">🧸🐰</div><div class="pola">🌸🐶</div></div>
+  <button class="btn" data-next>Read your letter 💌</button>
+</section>
+
+<!-- 7 LETTER -->
+<section class="screen" id="s7">
+  <div class="paper"><h3 id="ln"></h3><div id="lt"></div><p style="text-align:right;font-family:Caveat;font-size:24px;color:var(--pink)" id="lf"></p></div>
+  <button class="btn" data-next style="margin-top:20px">One last thing 🌟</button>
+</section>
+
+<!-- 8 FINAL -->
+<section class="screen" id="s8">
+  <div style="font-size:90px">🧸🎈</div>
+  <h1 style="margin-top:12px">Happy Birthday, <em id="n2"></em>! 🎂</h1>
+  <p class="sub">May this year bring you countless little moments to smile about.</p>
+</section>
+
+<script>
+const $=s=>document.querySelector(s), screens=[...document.querySelectorAll('.screen')];
+let cur=0;
+function go(i){screens[cur].classList.remove('on');cur=i;screens[cur].classList.add('on');if(i===8)confetti()}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>go(cur+1));
+
+// fill personal details
+$('#n1').textContent=$('#n2').textContent=CONFIG.name;
+$('#dt').textContent='● '+CONFIG.date;
+$('#ln').textContent='For you, '+CONFIG.name;
+$('#lt').innerHTML=CONFIG.letter.map(t=>'<p>'+t+'</p>').join('');
+$('#lf').textContent='— '+CONFIG.from;
+$('#msg').textContent=CONFIG.hint;
+
+// PIN keypad
+let code='';
+const pad=$('#pad');
+['1','2','3','4','5','6','7','8','9','⌫','0','✓'].forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;
+  b.onclick=()=>press(k);pad.appendChild(b);
+});
+function draw(){[...$('#dots').children].forEach((d,i)=>d.classList.toggle('f',i<code.length))}
+function press(k){
+  if(k==='⌫'){code=code.slice(0,-1)}
+  else if(k==='✓'){if(code.length===4)check();return}
+  else if(code.length<4){code+=k}
+  draw();
+  if(code.length===4)setTimeout(check,250);
+}
+function check(){
+  if(code===CONFIG.pin){$('#msg').textContent='Welcome! 💗';setTimeout(()=>{go(1);startMusic()},500)}
+  else{
+    const c=$('#card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+    $('#msg').textContent='Oops, try again 🌷';code='';draw();
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(cur!==0)return;
+  if(/^\d$/.test(e.key))press(e.key);
+  else if(e.key==='Backspace')press('⌫');
+});
+
+// dark room
+const s2=$('#s2');
+for(let i=0;i<40;i++){const s=document.createElement('i');s.className='star';
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;s2.appendChild(s)}
+$('#lights').onclick=()=>{s2.classList.add('lit');$('#lights').disabled=true;setTimeout(()=>go(3),1800)};
+
+// cake cutting (swipe down, or tap)
+const cake=$('#cake');let y0=null,cutDone=false;
+function doCut(){
+  if(cutDone)return;cutDone=true;cake.classList.add('cut');
+  $('#c1').textContent='Cake time';$('#c2').textContent='You did it! 🎉';
+  $('#c3').textContent='The first slice is always the sweetest one.';
+  $('#wishbtn').style.display='inline-block';confetti(24);
+}
+cake.addEventListener('pointerdown',e=>{y0=e.clientY});
+cake.addEventListener('pointermove',e=>{if(y0!==null&&e.clientY-y0>70)doCut()});
+cake.addEventListener('pointerup',()=>y0=null);
+cake.addEventListener('click',doCut);
+
+// wish
+$('#wishdone').onclick=()=>{
+  $('#w1').textContent='Your wish is on its way ✨';
+  $('#w2').textContent='Somewhere, a tiny star just said yes.';
+  $('#wishdone').style.display='none';confetti(30);
+  setTimeout(()=>go(6),2800);
+};
+
+// confetti
+function confetti(n=60){
+  const em=['🎉','✨','💖','🌸','🎈','⭐','🌷'];
+  for(let i=0;i<n;i++){const c=document.createElement('span');c.className='confetti';
+    c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=(3+Math.random()*3)+'s';c.style.animationDelay=Math.random()*1.5+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),7500)}
+}
+
+// soft music (generated, no file needed)
+let ac,on=false,timer;
+function startMusic(){
+  if(on)return;try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();on=true;$('#mute').textContent='🔊';
+    const notes=[523,659,784,659,587,698,880,698,523,659,784,1047];let i=0;
+    timer=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain();
+      o.type='sine';o.frequency.value=notes[i++%notes.length];
+      g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.07,ac.currentTime+.05);
+      g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.1);
+      o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.2)},650);
+  }catch(e){}
+}
+$('#mute').onclick=()=>{if(on){clearInterval(timer);ac.close();on=false;$('#mute').textContent='🔇'}else startMusic()};
+</script>
+</body>
+</html>
